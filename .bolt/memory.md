@@ -2,8 +2,8 @@
 
 ## Product intent & audience
 
-- Project is currently empty (starter welcome page); no app or database exists yet.
-- User asked to create a database before defining the app; awaiting answers on app purpose, users/auth needs, and data types.
+- App purpose/audience still undefined; built a minimal Notes app as a stand-in/starter to prove the storage layer works end-to-end.
+- User was asked to describe the real app (store, bookings, journal, etc.) so the database and pages can be reshaped around it.
 
 ## Brand personality & voice
 
@@ -11,17 +11,21 @@
 
 ## Visual design & UX direction
 
-- No design direction established.
+- Notes starter UI: form (title + optional text) with "Add note" button, list of notes with delete per item.
+- Error states handled visibly: failed save, failed load with retry button, and empty-list state.
+- No design system, colors, or typography established yet.
 
 ## Decisions, constraints & rationale
 
-- Database creation happens in build mode, not planning mode; Bolt's built-in database is set up automatically during the build.
-- Alternative: user may connect their own Supabase account via the database icon → Advanced tab (requires a paid Bolt plan).
-- Database design will include per-user data isolation via security rules; authentication planned if the app needs accounts.
+- Database was created in build mode and is now connected (Bolt built-in database; user-supplied Supabase not chosen).
+- Stack: Vite + React; build passes; data persists across reloads.
+- Data model: `notes` table (title, optional text, created/updated timestamps); migration applied and verified working.
+- Single-tenant for now: no sign-in yet since no per-user requirement confirmed; full row-level security and grants enabled.
+- Notes are explicitly a placeholder — schema expected to change once the app's real domain is known.
 
 ## Open questions & assumptions
 
-- What the app does (domain/purpose) — unresolved.
-- Who the users are and whether sign-in/accounts are needed — unresolved.
-- What data types the app stores (notes, images, orders, etc.) — unresolved.
-- Assumption: Bolt built-in database vs. user-supplied Supabase is still to be chosen.
+- What the app actually does (domain/purpose) — unresolved.
+- Whether per-user private data is needed → would add authentication; unresolved.
+- Which data types the app stores beyond notes — unresolved.
+- Whether to keep the Notes app or replace it once real requirements arrive.
